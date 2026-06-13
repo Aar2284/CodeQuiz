@@ -11,4 +11,5 @@ urlpatterns = [
     path('results/', views.view_results, name='view_results'),
     path('create-quiz/', quiz_views.create_quiz, name='create_quiz'),
     path('add-question/<int:quiz_id>/', quiz_views.add_question, name='add_question'),
+    path('analytics/', views.analytics_page, name='analytics_page'),
 ]
