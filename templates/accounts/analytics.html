@@ -30,7 +30,10 @@ img {
 
 <div class="container mt-5">
 
-    <h2 class="mb-4">Professional Analytics Dashboard</h2>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Professional Analytics Dashboard</h2>
+        <a href="{% url dashboard_url_name %}" class="btn btn-outline-light">Back to Dashboard</a>
+    </div>
 
     <div class="row g-4 mb-5">
 
@@ -62,14 +65,22 @@ img {
         <div class="col-md-6">
             <div class="card-dark text-center">
                 <h5>Quiz Performance</h5>
-                <img src="/media/bar_chart.png" class="img-fluid mt-3">
+                {% if bar_chart_url %}
+                    <img src="{{ bar_chart_url }}" alt="Quiz Performance Chart" class="img-fluid mt-3">
+                {% else %}
+                    <p class="text-secondary mt-3 mb-0">No quiz performance data available yet.</p>
+                {% endif %}
             </div>
         </div>
 
         <div class="col-md-6">
             <div class="card-dark text-center">
                 <h5>Pass vs Fail</h5>
-                <img src="/media/pie_chart.png" class="img-fluid mt-3">
+                {% if pie_chart_url %}
+                    <img src="{{ pie_chart_url }}" alt="Pass vs Fail Distribution" class="img-fluid mt-3">
+                {% else %}
+                    <p class="text-secondary mt-3 mb-0">No attempts recorded yet.</p>
+                {% endif %}
             </div>
         </div>
 
