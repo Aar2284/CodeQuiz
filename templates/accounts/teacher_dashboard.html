@@ -359,6 +359,15 @@
 
     <div class="page-content">
 
+        {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show mb-4" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+        {% endif %}
+
         <!-- Stats -->
         <div class="stats-grid">
             <div class="stat-card c1">
@@ -524,7 +533,7 @@
                             <div style="display:flex; justify-content:space-between; align-items:center;">
                                 <span style="font-size:0.85rem; color:var(--text-secondary);">Avg per Quiz</span>
                                 <span style="font-weight:700; color:#FCD34D;">
-                                    {% if total_quizzes > 0 %}{{ total_attempts|floatformat:0 }}{% else %}0{% endif %}
+                                    {{ avg_attempts_per_quiz }}
                                 </span>
                             </div>
                         </div>
