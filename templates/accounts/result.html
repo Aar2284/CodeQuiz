@@ -32,7 +32,7 @@
         <div class="stat-grid">
             <div class="stat-item"><div class="stat-label">Marks Obtained</div><div class="stat-value text-success">{{ attempt.score }}</div></div>
             <div class="stat-item"><div class="stat-label">Total Marks</div><div class="stat-value">{{ attempt.total_marks }}</div></div>
-            <div class="stat-item"><div class="stat-label">Questions</div><div class="stat-value">{{ attempt.quiz.question_set.count }}</div></div>
+            <div class="stat-item"><div class="stat-label">Questions</div><div class="stat-value">{{ attempt.quiz.questions.count }}</div></div>
             <div class="stat-item"><div class="stat-label">Global Rank</div><div class="stat-value" style="color: #FBBF24;">#{{ attempt.rank }}</div></div>
         </div>
         <a href="{% url 'student_dashboard' %}" class="btn-glow">🔙 Back to Dashboard</a>
