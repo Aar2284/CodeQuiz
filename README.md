@@ -1,18 +1,21 @@
-# Web-Based Assessment System with Role-Based Access Control
+# CodeQuiz (Coding MCQ) — Web-Based Assessment System
 
 ![Django](https://img.shields.io/badge/django-%23092E20.svg?style=for-the-badge&logo=django&logoColor=white)
 ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
 ![SQLite](https://img.shields.io/badge/sqlite-%2307405e.svg?style=for-the-badge&logo=sqlite&logoColor=white)
 
-A comprehensive, full-stack assessment platform built with Django. This application allows educational institutions or organizations to create dynamic quizzes, evaluate users, and view detailed analytics, all managed securely through Role-Based Access Control (RBAC).
+A full-stack online quiz and assessment platform built with Django. **CodeQuiz** enables teachers to create timed, code-accessible quizzes and analyze student performance, while students can join assessments, view instant results, and track their progress.
 
 ## ✨ Features
 
-* **Role-Based Access Control (RBAC):** Distinct interfaces and permissions for different user types (e.g., Administrators, Instructors, and Students).
-* **Dynamic Quiz Creation:** Instructors can easily build and manage quizzes.
-* **Automated Scoring:** Instant grading and feedback for users upon quiz completion.
-* **Analytics & Reporting:** Built-in tools (`analytics` and `reports` apps) to track student progress, average scores, and overall performance.
-* **Secure Authentication:** Robust user authentication system to ensure data privacy.
+* **Role-Based Access Control (RBAC):** Separate registration, authentication, and dedicated dashboards for **Teachers** and **Students**, plus Django Admin support.
+* **Quiz Creation & Join Codes:** Teachers can create quizzes with configurable time limits, negative marking, publish status, and auto-generated 6-character join codes, and add multiple-choice questions and options.
+* **Timed Quiz Interface:** Students can browse published quizzes or join directly via quiz code, complete assessments with a live auto-submitting countdown timer, and are prevented from duplicate attempts.
+* **Automated Grading & Ranking:** Instant scoring on submission (respecting negative marking, clamped at `0`) with automatic per-quiz leaderboard ranking.
+* **Analytics & PDF Reports:**
+  * Interactive Chart.js dashboards for teachers (`analytics` app) with per-quiz filtering, top attempts, and consistent top performers.
+  * User analytics summary (`/analytics/`) with Matplotlib performance and pass/fail charts.
+  * Downloadable PDF result summaries (`/download-results/`) generated with ReportLab.
 
 ## 📸 Screenshots
 
@@ -30,30 +33,51 @@ A comprehensive, full-stack assessment platform built with Django. This applicat
 
 ## 🛠️ Tech Stack
 
-* **Backend:** Python, Django 6
-* **Database:** SQLite (default for development)
-* **Frontend:** HTML, CSS, JavaScript (Django Templates)
+* **Backend:** Python 3, Django (`Django>=3.2`)
+* **Database:** SQLite (`db.sqlite3` for local development)
+* **Frontend:** HTML, CSS, JavaScript (Django Templates, Bootstrap 5, Bootstrap Icons)
+* **Charts & Exports:** Chart.js, Matplotlib, ReportLab
+* **Environment Config:** `python-dotenv` (`.env` / `.env.example`)
+
+## 📁 Project Structure
+
+```text
+CodeQuiz/
+├── accounts/          # Custom User model (teacher/student roles), auth, dashboards, analytics view
+├── analytics/         # Teacher analytics dashboard and metrics
+├── quiz/              # Quiz, Question, Option, Attempt models, quiz taking, PDF export
+├── quizz/             # Django project settings, root URL routing, WSGI/ASGI
+├── reports/           # Scaffolded reporting app
+├── templates/         # Dark-themed Django HTML templates
+├── ScreenShots/       # UI screenshots
+├── .env.example       # Sample environment variables
+├── requirements.txt   # Python dependencies
+├── start.ps1          # Windows PowerShell setup & launch script
+├── START PROJECT.bat  # Windows batch launcher for start.ps1
+└── manage.py
+```
 
 ## 🚀 How to Run Locally
 
-Follow these steps to run this project on your local machine.
-
 ### Prerequisites
-* Python 3 installed on your machine
-* `pip` (Python package installer)
+* Python 3.x installed and available on `PATH`
+* `pip` (Python package manager)
 
-### Installation
+### Option 1: Quick Start (Windows)
+Run [START PROJECT.bat](START%20PROJECT.bat) (or execute `.\start.ps1` in PowerShell) to install dependencies from `requirements.txt`, run migrations, and start the development server.
+
+### Option 2: Manual Setup
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/15Pratham/Web-Based-Assessment-System-with-Role-Based-Access-Control-.git
-   cd Web-Based-Assessment-System-with-Role-Based-Access-Control-
+   git clone https://github.com/Aar2284/CodeQuiz.git
+   cd CodeQuiz
    ```
 
-2. **Create a virtual environment (recommended):**
+2. **Create and activate a virtual environment (recommended):**
    ```bash
    python -m venv venv
-   
+
    # On Windows:
    venv\Scripts\activate
    # On macOS/Linux:
@@ -61,30 +85,36 @@ Follow these steps to run this project on your local machine.
    ```
 
 3. **Install dependencies:**
-   *(Note: Generate a `requirements.txt` file using `pip freeze > requirements.txt` if not already present)*
    ```bash
-   pip install django
-   # Or if requirements.txt exists:
-   # pip install -r requirements.txt
+   pip install -r requirements.txt
    ```
 
-4. **Run Database Migrations:**
+4. **Configure environment variables:**
+   ```bash
+   # On Windows (PowerShell):
+   Copy-Item .env.example .env
+   # On macOS/Linux:
+   cp .env.example .env
+   ```
+   Update `SECRET_KEY`, `DEBUG`, and `ALLOWED_HOSTS` in `.env` as needed.
+
+5. **Run database migrations:**
    ```bash
    python manage.py migrate
    ```
 
-5. **Create a Superuser (Admin account):**
+6. **Create a superuser (optional, for `/admin/`):**
    ```bash
    python manage.py createsuperuser
    ```
 
-6. **Start the Development Server:**
+7. **Start the development server:**
    ```bash
    python manage.py runserver
    ```
 
-7. **Access the Application:**
-   Open your browser and navigate to `http://127.0.0.1:8000/`
+8. **Open the application:**
+   Navigate to `http://127.0.0.1:8000/` in your browser.
 
 ## 🤝 Contributing
 Contributions, issues, and feature requests are welcome!
