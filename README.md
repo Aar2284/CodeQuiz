@@ -19,36 +19,24 @@ A full-stack online quiz and assessment platform built with Django. **CodeQuiz**
 
 ## 📸 Screenshots
 
-### Teacher Side
+### Teacher Side (`ScreenShots/TeacherSide/`)
 
-#### Teacher Dashboard
-![Teacher Dashboard](ScreenShots/TeacherSide/Teacher%20Dashboard.png)
+| Functionality | Preview |
+| :--- | :---: |
+| **Teacher Dashboard**<br>Overview of created quizzes, total questions, student attempts, quick actions, and performance chart. | ![Teacher Dashboard](ScreenShots/TeacherSide/Teacher%20Dashboard.png) |
+| **Create Quiz**<br>Configure quiz title, description, time limit, negative marking, and publish status. | ![Teacher Create Quiz](ScreenShots/TeacherSide/Teacher%20Create%20Quiz.png) |
+| **Student Analytics**<br>Filterable leaderboard, quiz average comparisons, and top-performing student charts. | ![Student Analytics](ScreenShots/TeacherSide/Student%20Analytics.png) |
 
-#### Create Quiz Interface
-![Teacher Create Quiz](ScreenShots/TeacherSide/Teacher%20Create%20Quiz.png)
+### Student Side (`ScreenShots/StudentSide/`)
 
-#### Student Analytics
-![Student Analytics](ScreenShots/TeacherSide/Student%20Analytics.png)
-
-### Student Side
-
-#### Student Dashboard
-![Student Dashboard](ScreenShots/StudentSide/Student%20Dashboard.png)
-
-#### Available Quizzes
-![Available Quizzes](ScreenShots/StudentSide/Available%20Quizzes.png)
-
-#### Quiz Attempt
-![Quiz Attempt](ScreenShots/StudentSide/Quiz%20Attempt.png)
-
-#### After Quiz Result Pop-up
-![After Quiz Result Pop-up](ScreenShots/StudentSide/After%20Quiz%20Result%20Pop-up.png)
-
-#### Attempted Quiz (Disabled Re-attempt)
-![Attempted Quiz](ScreenShots/StudentSide/Attempted%20Quiz.png)
-
-#### Attempted Quiz History
-![Attempted Quiz History](ScreenShots/StudentSide/Attempted%20Quiz%20History.png)
+| Functionality | Preview |
+| :--- | :---: |
+| **Student Dashboard**<br>Personal stats, join-by-code input, score breakdown, and recent performance chart. | ![Student Dashboard](ScreenShots/StudentSide/Student%20Dashboard.png) |
+| **Available Quizzes**<br>Browse all published quizzes ready to start. | ![Available Quizzes](ScreenShots/StudentSide/Available%20Quizzes.png) |
+| **Quiz Attempt**<br>Timed assessment view with question cards and auto-submit countdown timer. | ![Quiz Attempt](ScreenShots/StudentSide/Quiz%20Attempt.png) |
+| **After Quiz Result Pop-up**<br>Instant score, percentage, and rank modal shown upon submission. | ![After Quiz Result Pop-up](ScreenShots/StudentSide/After%20Quiz%20Result%20Pop-up.png) |
+| **Attempted Quiz State**<br>Prevents duplicate attempts by marking completed quizzes as already attempted. | ![Attempted Quiz](ScreenShots/StudentSide/Attempted%20Quiz.png) |
+| **Attempted Quiz History**<br>Full history of completed quizzes with marks, percentages, and ranks. | ![Attempted Quiz History](ScreenShots/StudentSide/Attempted%20Quiz%20History.png) |
 
 ## 🛠️ Tech Stack
 
