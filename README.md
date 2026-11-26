@@ -66,62 +66,76 @@ CodeQuiz/
 
 ## 🚀 How to Run Locally
 
-### Prerequisites
-* Python 3.x installed and available on `PATH`
-* `pip` (Python package manager)
+> **Prerequisites:** Make sure **Python 3.x**, **pip**, and **Git** are installed and available on your `PATH`.
 
-### Option 1: Quick Start (Windows)
-Run [START PROJECT.bat](START%20PROJECT.bat) (or execute `.\start.ps1` in PowerShell) to install dependencies from `requirements.txt`, run migrations, and start the development server.
+### ⚡ Option 1: One-Click Quick Start (Windows)
 
-### Option 2: Manual Setup
+Ideal if you want everything installed, migrated, and launched automatically:
 
-1. **Clone the repository:**
-   ```bash
+1. Clone the repository and open the folder:
+   ```powershell
    git clone https://github.com/Aar2284/CodeQuiz.git
    cd CodeQuiz
    ```
+2. Double-click **[START PROJECT.bat](START%20PROJECT.bat)** *(or run `.\start.ps1` in PowerShell)*.
+   - Automatically installs packages from `requirements.txt`, runs `manage.py migrate`, and launches the server.
+3. Open **http://127.0.0.1:8000/** in your browser.
 
-2. **Create and activate a virtual environment (recommended):**
-   ```bash
-   python -m venv venv
+---
 
-   # On Windows:
-   venv\Scripts\activate
-   # On macOS/Linux:
-   source venv/bin/activate
-   ```
+### 🛠️ Option 2: Manual Setup (All Platforms)
 
-3. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
+#### 1. Clone & Enter the Project
+```bash
+git clone https://github.com/Aar2284/CodeQuiz.git
+cd CodeQuiz
+```
 
-4. **Configure environment variables:**
-   ```bash
-   # On Windows (PowerShell):
-   Copy-Item .env.example .env
-   # On macOS/Linux:
-   cp .env.example .env
-   ```
-   Update `SECRET_KEY`, `DEBUG`, and `ALLOWED_HOSTS` in `.env` as needed.
+#### 2. Create & Activate a Virtual Environment
+<details open>
+<summary><strong>Windows (PowerShell / CMD)</strong></summary>
 
-5. **Run database migrations:**
-   ```bash
-   python manage.py migrate
-   ```
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1   # PowerShell (or: venv\Scripts\activate.bat in CMD)
+```
+</details>
 
-6. **Create a superuser (optional, for `/admin/`):**
-   ```bash
-   python manage.py createsuperuser
-   ```
+<details>
+<summary><strong>macOS / Linux</strong></summary>
 
-7. **Start the development server:**
-   ```bash
-   python manage.py runserver
-   ```
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+</details>
 
-8. **Open the application:**
-   Navigate to `http://127.0.0.1:8000/` in your browser.
+#### 3. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
+
+#### 4. Set Up Environment Variables *(Optional for local dev)*
+Copy `.env.example` to `.env` and customize `SECRET_KEY`, `DEBUG`, or `ALLOWED_HOSTS` if needed:
+- **Windows (PowerShell):** `Copy-Item .env.example .env`
+- **macOS / Linux:** `cp .env.example .env`
+
+#### 5. Initialize Database & Run Server
+```bash
+python manage.py migrate
+python manage.py createsuperuser   # Optional: creates an admin account for /admin/
+python manage.py runserver
+```
+
+---
+
+### 🌐 Useful Local URLs
+
+| Page | URL |
+| :--- | :--- |
+| **Home / Login** | http://127.0.0.1:8000/login/ |
+| **Create Account** | http://127.0.0.1:8000/register/ |
+| **Django Admin** | http://127.0.0.1:8000/admin/ |
 
 ## 🤝 Contributing
 Contributions, issues, and feature requests are welcome!
