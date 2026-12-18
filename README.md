@@ -1,25 +1,62 @@
-# CodeQuiz (Coding MCQ) — Web-Based Assessment System
+<div align="center">
 
-![Django](https://img.shields.io/badge/django-%23092E20.svg?style=for-the-badge&logo=django&logoColor=white)
-![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
-![SQLite](https://img.shields.io/badge/sqlite-%2307405e.svg?style=for-the-badge&logo=sqlite&logoColor=white)
+# ⚡ CodeQuiz (Coding MCQ)
 
-A full-stack online quiz and assessment platform built with Django. **CodeQuiz** enables teachers to create timed, code-accessible quizzes and analyze student performance, while students can join assessments, view instant results, and track their progress.
+### Web-Based Assessment & Analytics Platform with Role-Based Access Control
+
+![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-3.2%2B-092E20?style=for-the-badge&logo=django&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-Default%20DB-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
+![Chart.js](https://img.shields.io/badge/Chart.js-Analytics-FF6384?style=for-the-badge&logo=chartdotjs&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-10B981?style=for-the-badge)
+
+A dark-themed, full-stack online assessment platform built with Django. **CodeQuiz** empowers teachers to build timed, code-protected quizzes and inspect live performance analytics, while students get a distraction-free quiz interface with instant grading and ranking.
+
+[Features](#-features) • [Workflow](#-platform-workflow) • [Screenshots](#-screenshots) • [Tech Stack](#-tech-stack) • [Run Locally](#-how-to-run-locally) • [Routes](#-api--route-reference)
+
+</div>
+
+---
 
 ## ✨ Features
 
-* **Role-Based Access Control (RBAC):** Separate registration, authentication, and dedicated dashboards for **Teachers** and **Students**, plus Django Admin support.
-* **Quiz Creation & Join Codes:** Teachers can create quizzes with configurable time limits, negative marking, publish status, and auto-generated 6-character join codes, and add multiple-choice questions and options.
-* **Timed Quiz Interface:** Students can browse published quizzes or join directly via quiz code, complete assessments with a live auto-submitting countdown timer, and are prevented from duplicate attempts.
-* **Automated Grading & Ranking:** Instant scoring on submission (respecting negative marking, clamped at `0`) with automatic per-quiz leaderboard ranking.
-* **Analytics & PDF Reports:**
-  * Interactive Chart.js dashboards for teachers (`analytics` app) with per-quiz filtering, top attempts, and consistent top performers.
-  * User analytics summary (`/analytics/`) with Matplotlib performance and pass/fail charts.
-  * Downloadable PDF result summaries (`/download-results/`) generated with ReportLab.
+| 👨‍🏫 Teacher Capabilities | 👨‍🎓 Student Capabilities |
+| :--- | :--- |
+| **Quiz Builder:** Set title, description, timer, negative marking, and publish toggle. | **Flexible Entry:** Browse live quizzes or jump in using a 6-character quiz code. |
+| **Auto-Generated Join Codes:** Unique 6-character uppercase code created per quiz. | **Timed Assessment UI:** Sticky countdown timer with 1-minute warning & auto-submit. |
+| **Question Management:** Add multi-option MCQs with per-question marks. | **Duplicate-Attempt Guard:** Blocks re-attempts once a quiz is completed. |
+| **Analytics Dashboard:** Chart.js leaderboards, quiz filter, and top performers. | **Instant Grading & Rank:** Immediate score modal (`score >= 0`) and global quiz rank. |
+| **PDF Reports:** Export student attempt summaries directly via ReportLab (`/download-results/`). | **Progress Tracking:** Personal analytics view (`/analytics/`) and full attempt history. |
+
+---
+
+## 🔄 Platform Workflow
+
+```mermaid
+flowchart LR
+    A["Auth (Login / Register)"] --> B{"User Role?"}
+    B -->|Teacher| T1["Teacher Dashboard"]
+    T1 --> T2["Create Quiz & Generate Code"]
+    T2 --> T3["Add Questions & Options"]
+    T3 --> T4["Analytics & PDF Export"]
+
+    B -->|Student| S1["Student Dashboard"]
+    S1 --> S2["Browse Quizzes or Enter Code"]
+    S2 --> S3["Timed Quiz Attempt"]
+    S3 --> S4["Auto-Grade, Rank & History"]
+```
+
+---
 
 ## 📸 Screenshots
 
-### Teacher Side (`ScreenShots/TeacherSide/`)
+> Click either section header below to expand or collapse the gallery.
+
+<details open>
+<summary><strong>👨‍🏫 Teacher Side (<code>ScreenShots/TeacherSide/</code>)</strong></summary>
+
+<br>
 
 | Functionality | Preview |
 | :--- | :---: |
@@ -27,7 +64,12 @@ A full-stack online quiz and assessment platform built with Django. **CodeQuiz**
 | **Create Quiz**<br>Configure quiz title, description, time limit, negative marking, and publish status. | ![Teacher Create Quiz](ScreenShots/TeacherSide/Teacher%20Create%20Quiz.png) |
 | **Student Analytics**<br>Filterable leaderboard, quiz average comparisons, and top-performing student charts. | ![Student Analytics](ScreenShots/TeacherSide/Student%20Analytics.png) |
 
-### Student Side (`ScreenShots/StudentSide/`)
+</details>
+
+<details open>
+<summary><strong>👨‍🎓 Student Side (<code>ScreenShots/StudentSide/</code>)</strong></summary>
+
+<br>
 
 | Functionality | Preview |
 | :--- | :---: |
@@ -38,15 +80,22 @@ A full-stack online quiz and assessment platform built with Django. **CodeQuiz**
 | **Attempted Quiz State**<br>Prevents duplicate attempts by marking completed quizzes as already attempted. | ![Attempted Quiz](ScreenShots/StudentSide/Attempted%20Quiz.png) |
 | **Attempted Quiz History**<br>Full history of completed quizzes with marks, percentages, and ranks. | ![Attempted Quiz History](ScreenShots/StudentSide/Attempted%20Quiz%20History.png) |
 
+</details>
+
+---
+
 ## 🛠️ Tech Stack
 
-* **Backend:** Python 3, Django (`Django>=3.2`)
-* **Database:** SQLite (`db.sqlite3` for local development)
-* **Frontend:** HTML, CSS, JavaScript (Django Templates, Bootstrap 5, Bootstrap Icons)
-* **Charts & Exports:** Chart.js, Matplotlib, ReportLab
-* **Environment Config:** `python-dotenv` (`.env` / `.env.example`)
+| Layer | Technologies |
+| :--- | :--- |
+| **Backend** | Python 3, Django (`Django>=3.2`) |
+| **Database** | SQLite (`db.sqlite3` for local development) |
+| **Frontend** | Django Templates, HTML5, CSS3, JavaScript, Bootstrap 5, Bootstrap Icons |
+| **Data & Exports** | Chart.js, Matplotlib (`Agg` backend), ReportLab |
+| **Config** | `python-dotenv` (`.env` / `.env.example`) |
 
-## 📁 Project Structure
+<details>
+<summary><strong>📁 Project Structure (Click to expand)</strong></summary>
 
 ```text
 CodeQuiz/
@@ -63,6 +112,10 @@ CodeQuiz/
 ├── START PROJECT.bat  # Windows batch launcher for start.ps1
 └── manage.py
 ```
+
+</details>
+
+---
 
 ## 🚀 How to Run Locally
 
@@ -137,8 +190,39 @@ python manage.py runserver
 | **Create Account** | http://127.0.0.1:8000/register/ |
 | **Django Admin** | http://127.0.0.1:8000/admin/ |
 
-## 🤝 Contributing
-Contributions, issues, and feature requests are welcome!
+---
 
-## 📝 License
-This project is open-source and available under the MIT License.
+## 🧭 API & Route Reference
+
+<details>
+<summary><strong>View all application routes & environment variables</strong></summary>
+
+<br>
+
+| Role / Area | Route | Purpose |
+| :--- | :--- | :--- |
+| **Auth** | `/register/`, `/login/`, `/logout/` | Account registration, login, and logout |
+| **Teacher** | `/teacher/` | Teacher dashboard & quiz overview |
+| **Teacher** | `/create/`, `/<quiz_id>/add-question/`, `/add-option/` | Create quizzes and manage MCQ questions/options |
+| **Teacher** | `/publish/<quiz_id>/`, `/results/`, `/view-attempts/` | Publish quizzes and review student attempts |
+| **Teacher** | `/analytics/teacher/`, `/download-results/` | Interactive analytics dashboard and PDF export |
+| **Student** | `/student/`, `/available/`, `/enter-code/`, `/join-quiz/` | Student dashboard, browse quizzes, or join by code |
+| **Student** | `/attempt/<quiz_id>/`, `/result/<attempt_id>/`, `/past-attempts/` | Take quiz, view result summary, and check history |
+| **Shared** | `/analytics/` | User-scoped Matplotlib analytics summary |
+
+**Environment variables (`.env.example`):** `SECRET_KEY`, `DEBUG`, `ALLOWED_HOSTS`, `DATABASE_URL`
+
+</details>
+
+---
+
+## 🤝 Contributing & 📄 License
+
+Contributions, issues, and feature requests are welcome!  
+This project is open-source and available under the **MIT License**.
+
+<div align="right">
+
+[⬆ Back to Top](#-codequiz-coding-mcq)
+
+</div>
